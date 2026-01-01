@@ -1,0 +1,119 @@
+menu "FOC Gimbal Configuration"
+
+    menu "Motor A Configuration"
+        config MOTOR_A_PWM_U_GPIO
+            int "Motor A PWM U GPIO"
+            default 4
+            help
+                GPIO number for Motor A phase U PWM output.
+
+        config MOTOR_A_PWM_V_GPIO
+            int "Motor A PWM V GPIO"
+            default 5
+            help
+                GPIO number for Motor A phase V PWM output.
+
+        config MOTOR_A_PWM_W_GPIO
+            int "Motor A PWM W GPIO"
+            default 6
+            help
+                GPIO number for Motor A phase W PWM output.
+
+        config MOTOR_A_EN_GPIO
+            int "Motor A Enable GPIO"
+            default 7
+            help
+                GPIO number for Motor A driver enable.
+
+        config MOTOR_A_POLE_PAIRS
+            int "Motor A Pole Pairs"
+            default 7
+            help
+                Number of pole pairs for Motor A.
+    endmenu
+
+    menu "Motor B Configuration"
+        config MOTOR_B_PWM_U_GPIO
+            int "Motor B PWM U GPIO"
+            default 15
+            help
+                GPIO number for Motor B phase U PWM output.
+
+        config MOTOR_B_PWM_V_GPIO
+            int "Motor B PWM V GPIO"
+            default 16
+            help
+                GPIO number for Motor B phase V PWM output.
+
+        config MOTOR_B_PWM_W_GPIO
+            int "Motor B PWM W GPIO"
+            default 21
+            help
+                GPIO number for Motor B phase W PWM output.
+
+        config MOTOR_B_EN_GPIO
+            int "Motor B Enable GPIO"
+            default 47
+            help
+                GPIO number for Motor B driver enable.
+
+        config MOTOR_B_POLE_PAIRS
+            int "Motor B Pole Pairs"
+            default 7
+            help
+                Number of pole pairs for Motor B.
+    endmenu
+
+    menu "I2C Configuration"
+        config I2C0_SDA_GPIO
+            int "I2C0 SDA GPIO (Encoder A)"
+            default 8
+            help
+                GPIO number for I2C0 SDA (default Wire).
+
+        config I2C0_SCL_GPIO
+            int "I2C0 SCL GPIO (Encoder A)"
+            default 9
+            help
+                GPIO number for I2C0 SCL (default Wire).
+
+        config I2C1_SDA_GPIO
+            int "I2C1 SDA GPIO (Encoder B)"
+            default 17
+            help
+                GPIO number for I2C1 SDA (Wire1).
+
+        config I2C1_SCL_GPIO
+            int "I2C1 SCL GPIO (Encoder B)"
+            default 18
+            help
+                GPIO number for I2C1 SCL (Wire1).
+
+        config I2C_FREQUENCY
+            int "I2C Frequency (Hz)"
+            default 400000
+            help
+                I2C bus frequency in Hz.
+    endmenu
+
+    menu "Control Parameters"
+        config VOLTAGE_SUPPLY
+            int "Voltage Supply (mV)"
+            default 12000
+            help
+                Power supply voltage in millivolts.
+
+        config VOLTAGE_LIMIT
+            int "Voltage Limit (mV)"
+            default 7000
+            help
+                Maximum voltage limit for motor control in millivolts.
+
+        config VELOCITY_LIMIT
+            int "Velocity Limit (mrad/s)"
+            default 400000
+            help
+                Maximum velocity limit in milli-radians per second.
+    endmenu
+
+endmenu
